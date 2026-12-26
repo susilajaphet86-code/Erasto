@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>susilatech|protifolio book</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body{
+            font-family: Arial, Helvetica, sans-serif;
+            background: #171b22;
+            color: white;
+        }
+        header{
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px;
+            background: #242b35;
+        }
+        header h2{
+            color: #16c5e9;
+        }
+        nav a{
+            color: white;
+            text-decoration: none;
+            margin-left: 20px;
+        }
+        nav a:hover{
+            color: #16c5e9;
+        }
+        main{
+            padding: 40px 15px;
+        }
+        main> h1{
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 38px;
+            font-style: italic;
+        }
+        .book{
+            position: relative;
+            display: flex;
+            width: 100%;
+            max-width: 1000px;
+            min-height: 550px;
+            margin: auto;
+            padding: 15px;
+            background: #12b9d9;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0,.4);
+            perspective: 1800px;
+        }
+        .page{
+            width: 50%;
+            color:#333;
+            background: white;
+            padding: 35px;
+            min-width: 0;
+            overflow-wrap: anywhere;
+        }
+        .book-toggle{
+            display: block;
+            margin: 0 auto 18px;
+            padding: 11px 22px;
+            border: 0;
+            border-radius: 6px;
+            background: #12b9d9;
+            color: white;
+            font-size: 15px;
+            cursor: pointer;
+        }
+        .book-toggle:hover{
+            background: #0e9bb6;
+        }
+        .book-cover{
+            position: absolute;
+            inset: 0;
+            z-index: 3;
+            display: grid;
+            place-content: center;
+            gap: 14px;
+            border: 5px solid #087c94;
+            border-radius: 10px;
+            background: linear-gradient(135deg, #0b6278, #12b9d9);
+            color: white;
+            text-align: center;
+            transform-origin: left center;
+            backface-visibility: hidden;
+            transition: transform 2s cubic-bezier(.65, 0, .35, 1);
+        }
+        .book-cover strong{
+            font-size: clamp(28px, 5vw, 46px);
+        }
+        .book-cover span{
+            font-size: 16px;
+            letter-spacing: 2px;
+        }
+        .book.is-open .book-cover{
+            transform: rotateY(-180deg);
+            pointer-events: none;
+        }
+        .book:not(.is-open) > .page{
+            visibility: hidden;
+        }
+        .profile-page{
+            text-align: center;
+            border-right: 2px solid #ddd;
+        }
+        .profile-page img{
+            width:145px;
+            height:145px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 5px solid #12b9d9;
+            margin-bottom:15px ;
+        }
+        .profile-page h2{
+            font-size: 25px;
+        }
+        .profile-page h3{
+            color: #12b9d9;
+            margin: 8 0px;
+        }
+        .social{
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin: 18px;
+        }
+        .social a{
+            width: 32px;
+            height: 32px;
+            border: 1px solid #12b9d9;
+            border-radius: 50%;
+            color: #12b9d9;
+            text-decoration: none;
+            display: grid;
+            place-items: center;
+            font-weight: bold;
+        }
+        description{
+            line-height: 1.7;
+            font-size: 14px;
+            text-align: left;
+            margin: 20px 0;
+        }
+        .buttons{
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin: 29px 0;
+        }
+        .primary{
+            background:#12b9d9;
+            color: white;
+        }
+        .secondary{
+            border: 1px solid #12b9d9;
+            color: #12b9d9;
+        }
+        .skill{
+            margin-top:25px ;
+            line-height: 2;
+            font-size: 14px;
+        }
+        .experience-page h2{
+            margin-bottom: 25px;
+        }
+        .timeline{
+            border-left: 3px solid #12b9d9;
+            padding-left:22px ;
+        }
+        .timeline-item{
+            position: relative;
+            margin-bottom: 30px;
+        }
+        .timeline-item::before{
+            content: "";
+            position: absolute;
+            left: -31px;
+            top:4px;
+            width: 15px;
+            height:15px;
+            background: #12b9d9;
+            border-radius: 50%;
+        }
+        .date{
+            color: #12b9d9;
+            font-size: 13px;
+            font-weight: bold;
+        }
+        .timeline-item h3{
+            font-size: 17px;
+            margin: 8px 0;
+        }
+        .timeline-item h4{
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 8px;
+        }
+        .timeline-line p{
+            font-size: 13px;
+            line-height: 1.6;
+            color: #555;
+        }
+        .education, .projects{
+            margin-top: 30px;
+            line-height: 1.8;
+
+        }
+        .education h3{
+            font-size: 15px;
+
+
+        }
+        .projects p{
+            font-size: 13px;
+        }
+        footer{
+            text-align: center;
+            padding: 25px;
+            color: #aaa;
+        }
+        @media(max-width: 750px){
+            header{
+                flex-direction: column;
+                gap: 15px;
+
+            }
+            nav a{
+                margin: 5px;
+                font-size: 13px;
+            }
+            .book{
+                flex-direction: column;
+            }
+            .page{
+                width: 100%;
+                padding: 25px;
+            }
+            .profile-page{
+                border-right:none ;
+                border-bottom: 2px solid #ddd;
+            }
+            main >h1{
+                font-size: 30px;
+            }
+        }
+        @media(prefers-reduced-motion: reduce){
+            .book-cover{
+                transition: none;
+            }
+        }
+
+    </style>
+</head>
+<body>
+    <header>
+        <h2>Susilatech</h2>
+        <nav>
+            <a href="#home">home</a>
+            <a href="#about">About</a>
+            <a href="#experience">Experience</a>
+            <a href="#contact">Contact</a>
+        </nav>
+    </header>
+    <main id="home">
+        <h1>Portfolio Book</h1>
+        <button class="book-toggle" id="bookToggle" type="button"
+                aria-controls="portfolioBook" aria-expanded="false">
+            Open book
+        </button>
+        <div class="book" id="portfolioBook">
+            <section class="page profile-page" id="about">
+                <img scr="profile.jpg" alt="profile picture">
+                <h2>susilatech</h2>
+                <h3>software development</h3>
+                <div class="social">
+                    <a href="#"> f</a>
+                    <a href="#">x</a>
+                    <a href="#">in</a>
+                    <a href="#">G</a>
+                </div>
+                <p class="description">
+                    Hi I,m a passionate software developer
+                    interested in web development , artificial
+                    intalligence, machine learning and mordern technology 
+                    solution 
+
+                    main goals is to develop innovative systems that solve real-world problem
+                </p>
+                <div class="button">
+                    <a href="cv.pdf"download class="btn primary">
+                        download cv
+                    </a>
+                    <a href="mailto:your-email@example.com"
+                    class="btn secondary">contact me</a>
+
+                </div>
+                <div class="skills">
+                    <h3> my skills</h3>
+                    <p>HTML|css|javascript</p>
+                    <p>python |PHP |MySQL</p>
+                    <p>machine learning|Node.js</p>
+                </div>
+            </section>
+            <section class="page experience-page" id="experience">
+                <h2>Work Experience</h2>
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <span class="date">2024-2025</span>
+                        <h3>Web development</h3>
+                        <h4>software Development</h4>
+                        <p>designed and developed responsive website using HTML,CSS
+                            and javascript
+                            </p>
+                            
+                        </div>
+                        <div class="timeline-item">
+                            <span class="date">2025-2026</span>
+                            <h3>founder& developer</h3>
+                            <h4>Application Development</h4>
+                            <p>Developed web applications using python,PHP,Node. js and MySQL</p>
+                        </div>
+                        <div class="timeline-items">
+                            <span class="date">2026-present</span>
+                            <h3>Founder &Developer</h3>
+                            <h4>Susilatech</h4>
+                            <p>Building the innovative technology
+                                solutions, bussiness systems,
+                                Artificial intelligence and 
+                                machine learning Applications.
+                            </p>
+                        </div>
+                        <div class="education">
+                            <h2>Education</h2>
+                            <h3>Computer science and Engineering</h3>
+                            <p>Mbeya university of science and technology</p>
+                        </div>
+                        <div class="projects">
+                            <h2>My projects</h2>
+                            <p>01.Susilatech bussiness management system</p>
+                            <p>02.Diabets prediction system </p>
+                            <p>03.Bus ticketing system</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <div class="book-cover" aria-hidden="true">
+                <strong>Susilatech</strong>
+                <span>PORTFOLIO</span>
+            </div>
+        </div>
+    </main>
+    <footer id="contact">
+        <p>@2026 Susilatech | All Rights Reserved</p>
+    </footer>
+    <script>
+        const prefersReducedMotion = window.matchMedia(
+            "(prefers-reduced-motion: reduce)"
+        );
+        const portfolioBook = document.getElementById("portfolioBook");
+        const bookToggle = document.getElementById("bookToggle");
+        const BOOK_HOLD_MS = 5000;
+        const BOOK_FLIP_DURATION_MS = 2000;
+        let bookCycleTimeout;
+
+        function setBookOpen(isOpen) {
+            portfolioBook.classList.toggle("is-open", isOpen);
+            bookToggle.setAttribute("aria-expanded", String(isOpen));
+            bookToggle.textContent = isOpen ? "Close book" : "Open book";
+        }
+
+        function scheduleNextBookFlip() {
+            bookCycleTimeout = window.setTimeout(() => {
+                setBookOpen(!portfolioBook.classList.contains("is-open"));
+                scheduleNextBookFlip();
+            }, BOOK_HOLD_MS + BOOK_FLIP_DURATION_MS);
+        }
+
+        bookToggle.addEventListener("click", () => {
+            window.clearTimeout(bookCycleTimeout);
+            setBookOpen(!portfolioBook.classList.contains("is-open"));
+            if (!prefersReducedMotion.matches) {
+                scheduleNextBookFlip();
+            }
+        });
+
+        if (prefersReducedMotion.matches) {
+            setBookOpen(true);
+        } else {
+            bookCycleTimeout = window.setTimeout(() => {
+                setBookOpen(true);
+                scheduleNextBookFlip();
+            }, BOOK_HOLD_MS);
+        }
+
+        document.addEventListener("click", (event) => {
+            const link = event.target.closest('a[href^="#"]');
+
+            if (
+                !link ||
+                event.defaultPrevented ||
+                event.button !== 0 ||
+                event.metaKey ||
+                event.ctrlKey ||
+                event.shiftKey ||
+                event.altKey
+            ) {
+                return;
+            }
+
+            const target = document.getElementById(
+                decodeURIComponent(link.hash.slice(1))
+            );
+
+            if (!target) {
+                return;
+            }
+
+            event.preventDefault();
+            history.pushState(null, "", link.hash);
+            target.scrollIntoView({
+                behavior: prefersReducedMotion.matches ? "auto" : "smooth",
+                block: "start"
+            });
+        });
+    </script>
+</body>
+</html>
